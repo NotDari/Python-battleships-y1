@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <h1> Set Up Menu</h1>
+</head>
+<body>
+    <div>
+        <h2 id="BoardSizeText"> Board Size</h2>
+        <input id="boardSizeInput" type="number"  name="boardSize" min="0" oninput="validity.valid||(value='');" value="10" />
+    </div>
+    
+    <h2 id="MessageEmoji">Error</h2>
+    <div>
+        <label>
+            <input type="radio" name="difficulty" checked value="Easy">Easy
+        </label>
+        <label>
+            <input type="radio" name="difficulty" value="Medium">Medium
+        </label>
+        <label>
+            <input type="radio" name="difficulty" value="Difficult">Difficult
+        </label>
+    </div>
+    <div>
+    <form>
+            <input class="SubmitButton" type = "button" value = "Submit" onclick = "SubmitSetup();" />
+    </form>    
+    </div>
+</body>
+<style>
+    h1,h2 {
+        text-align: center;
+    }
+    .boardSizeInput{
+    }
+    div {
+        margin: auto;
+        width: 50%;
+        text-align: center;
+    }
+    .SubmitButton{
+        margin-top:20px;
+    }
+</style>
+<script>
+    boardSize = 9;
+    config = {
+        'boardSize' : boardSize,
+        'difficulty' : "easy"
+    };
+    
+    function SubmitSetup(){
+        config['boardSize'] = document.getElementById('boardSizeInput').value;
+        config['difficulty'] = document.querySelector('input[name="difficulty"]:checked').value;
+        fetch('/setup', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                        },
+                body: JSON.stringify(config),
+            })
+                .then(response => response.json())
+                .then(data => {
+                    window.location.href = '/placement';
+                })
+                .catch((error) => {
+                    alert("Error with " + error);
+                });
+    }
+     
+  
+</script>
+</html>
